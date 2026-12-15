@@ -1,37 +1,34 @@
+import Link from 'next/link';
 import { services } from '@/lib/content';
-import SectionTitle from './SectionTitle';
+import SectionHead from './SectionHead';
 import Reveal from './Reveal';
 import Icon from './Icon';
 
-// Servicios en formato lista editorial: una fila por servicio.
+// Servicios en tarjetas con icono de línea.
 export default function Services() {
   return (
     <section className="section" id="servicios">
       <div className="container">
-        <SectionTitle
-          index="01"
-          eyebrow="Qué hacemos"
-          title="IA aplicada a tu negocio,"
-          accent="de principio a fin"
-          subtitle="Combinamos consultoría de inteligencia artificial, automatización y desarrollo web para que tu empresa funcione mejor con menos esfuerzo manual."
+        <SectionHead
+          label="Qué hacemos"
+          title="Servicios en los que aportamos valor"
+          text="Consultoría de inteligencia artificial, automatización y desarrollo web para que tu empresa funcione mejor con menos trabajo manual."
         />
-        <ol className="services">
+        <div className="services">
           {services.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 80} className="service">
-              <span className="service__num">0{i + 1}</span>
+            <Reveal key={s.title} delay={i * 80} className="service">
               <span className="service__icon">
-                <Icon name={s.icon} size={22} />
+                <Icon name={s.icon} size={34} />
               </span>
+              <span className="service__area">{s.area}</span>
               <h3>{s.title}</h3>
               <p>{s.description}</p>
-              <ul className="service__tags">
-                {s.tags.map((t) => (
-                  <li key={t}>#{t}</li>
-                ))}
-              </ul>
+              <Link href="/#contacto" className="service__link">
+                Solicitar información <Icon name="arrow" size={15} />
+              </Link>
             </Reveal>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

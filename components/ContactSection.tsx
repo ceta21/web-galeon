@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { site } from '@/lib/content';
 import Reveal from './Reveal';
 import Icon from './Icon';
@@ -45,13 +46,12 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
       <div className="container">
         <Reveal className="contact__card">
           <div className="contact__info">
-            <span className="eyebrow">Empecemos</span>
-            <h2>
-              ¿Listo para poner la <span className="gradient-text">IA</span> a trabajar?
-            </h2>
+            <span className="label">Contacto</span>
+            <h2>¿Hablamos de tu proyecto?</h2>
+            <span className="rule" aria-hidden="true" />
             <p>
-              Cuéntanos qué proceso te quita más tiempo o qué web necesitas, y te devolvemos una propuesta concreta en
-              menos de 24h.
+              Cuéntanos qué proceso te ocupa más tiempo o qué web necesitas y te enviaremos una propuesta concreta en
+              menos de 24 horas.
             </p>
             <ul className="contact__perks">
               <li>
@@ -61,11 +61,17 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
                 <Icon name="check" size={16} /> Sin compromiso
               </li>
               <li>
-                <Icon name="check" size={16} /> Respuesta en menos de 24h
+                <Icon name="check" size={16} /> Respuesta en menos de 24 horas
               </li>
             </ul>
-            <a className="contact__mail" href={`mailto:${site.email}`}>
-              <Icon name="mail" size={18} /> {site.email}
+            <a className="contact__box" href={`mailto:${site.email}`}>
+              <span>
+                <Icon name="mail" size={20} />
+              </span>
+              <div>
+                <small>Escríbenos</small>
+                <strong>{site.email}</strong>
+              </div>
             </a>
           </div>
 
@@ -75,9 +81,9 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
                 <span>
                   <Icon name="check" size={28} />
                 </span>
-                <h3>¡Mensaje enviado!</h3>
+                <h3>Mensaje enviado</h3>
                 <p>{serverMsg}</p>
-                <button type="button" className="btn btn--ghost" onClick={() => setStatus('idle')}>
+                <button type="button" className="btn btn--outline" onClick={() => setStatus('idle')}>
                   Enviar otro mensaje
                 </button>
               </div>
@@ -91,7 +97,11 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
                     {serverMsg}
                   </p>
                 )}
-                <button type="submit" className="btn btn--primary btn--lg form__submit" disabled={status === 'sending'}>
+                <p className="form__legal">
+                  Al enviar el formulario aceptas nuestra <Link href="/privacidad">política de privacidad</Link>. Solo
+                  usaremos tus datos para responder a tu consulta.
+                </p>
+                <button type="submit" className="btn btn--primary form__submit" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
                   <Icon name="send" size={18} />
                 </button>

@@ -16,7 +16,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: 'assistant',
-      content: '¡Hola! Soy Nova, la asistente de GALEON 👋 ¿Qué proceso de tu negocio te gustaría automatizar?',
+      content: 'Hola, soy Nova, la asistente virtual de GALEON. ¿Qué proceso de tu empresa te gustaría automatizar?',
     },
   ]);
   const listRef = useRef<HTMLDivElement>(null);

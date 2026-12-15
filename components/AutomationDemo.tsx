@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { demoFlow } from '@/lib/content';
-import SectionTitle from './SectionTitle';
+import SectionHead from './SectionHead';
 import Reveal from './Reveal';
 import Icon from './Icon';
 
@@ -33,29 +33,23 @@ export default function AutomationDemo() {
   const fill = Math.max(0, Math.min(step, demoFlow.length - 1)) / (demoFlow.length - 1);
 
   return (
-    <section className="section section--alt" id="demo">
+    <section className="section section--gray" id="demo">
       <div className="container demo">
         <div className="demo__text">
-          <SectionTitle
-            index="02"
-            eyebrow="Cómo funciona"
-            title="Así trabaja una"
-            accent="automatización de GALEON"
-            stacked
-            subtitle="Un mensaje entra por tu web, la IA lo entiende, lo registra en tu CRM y responde, en segundos y sin que nadie de tu equipo toque nada."
+          <SectionHead
+            align="left"
+            label="Ejemplo práctico"
+            title="Así funciona una automatización"
+            text="Una solicitud llega por tu web, la IA la interpreta, la registra en tu CRM y responde al cliente en segundos, sin intervención manual."
           />
           <Reveal className="demo__stats">
             <div>
               <strong>24/7</strong>
-              <span>Siempre activo</span>
-            </div>
-            <div>
-              <strong>0</strong>
-              <span>Tareas manuales</span>
+              <span>Disponibilidad</span>
             </div>
             <div>
               <strong>Segundos</strong>
-              <span>en vez de horas</span>
+              <span>Tiempo de respuesta</span>
             </div>
           </Reveal>
         </div>
@@ -66,7 +60,7 @@ export default function AutomationDemo() {
               <span />
               <span />
               <span />
-              <em>galeon · flujo-leads</em>
+              <em>Flujo de solicitudes</em>
               <b className={done ? 'is-done' : ''}>{done ? 'Completado' : step >= 0 ? 'Ejecutando…' : 'En espera'}</b>
             </div>
             <ol className="flow" style={{ ['--fill' as string]: fill }}>

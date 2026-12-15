@@ -25,6 +25,8 @@ Para producción: `npm run build` y luego `npm start`.
 | Formulario de contacto (servidor) | `app/api/contact/route.ts` |
 | Asistente "Nova" con Groq (servidor) | `app/api/assistant/route.ts` |
 | Logo (vectorial: símbolo y logo completo en color, blanco y una tinta) | `public/img/galeon-*.svg` y `app/icon.svg` (favicon) |
+| Fotografías de la web | `public/img/fotos/` |
+| Aviso legal, privacidad y cookies | `app/aviso-legal`, `app/privacidad`, `app/cookies` (datos de empresa en `site.legal` de `lib/content.ts`) |
 | Logo original en PNG (se conserva, la web no lo usa salvo para compartir en redes) | `public/img/original/` |
 
 ## Asistente Nova
@@ -54,6 +56,8 @@ un error con el email de contacto de `lib/content.ts`.
 ## Pendiente
 
 - **Redes sociales**: añade las URLs en `site.social` de `lib/content.ts`.
+- **Datos legales**: completa `site.legal` en `lib/content.ts` (razón social, NIF/CIF, dirección) y revisa los textos legales con un asesor.
+- **Email con dominio propio**: sustituye `galeon@gmail.com` en `site.email` cuando tengáis dominio.
 
 ## Publicar
 

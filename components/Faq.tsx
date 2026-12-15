@@ -2,19 +2,16 @@
 
 import { useState } from 'react';
 import { faqs } from '@/lib/content';
-import SectionTitle from './SectionTitle';
+import SectionHead from './SectionHead';
 import Reveal from './Reveal';
 import Icon from './Icon';
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="section section--alt" id="faqs">
+    <section className="section section--gray" id="faqs">
       <div className="container container--narrow">
-        <SectionTitle index="06"
-          eyebrow="Dudas frecuentes" title="Preguntas"
-          accent="frecuentes"
-        />
+        <SectionHead label="Preguntas frecuentes" title="Resolvemos tus dudas" />
         <Reveal className="faq">
           {faqs.map((f, i) => {
             const isOpen = open === i;

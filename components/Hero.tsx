@@ -1,40 +1,43 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { hero } from '@/lib/content';
-import NovaChat from './NovaChat';
 import Icon from './Icon';
 
+// Portada con fotografía a todo ancho y el texto sobre un velo claro a la izquierda.
 export default function Hero() {
   return (
     <section className="hero" id="inicio">
-      {/* Espiral del logo, muy sutil, como textura de fondo */}
-      <Image src="/img/galeon-simbolo-blanco.svg" alt="" width={700} height={715} className="hero__watermark" unoptimized aria-hidden="true" />
+      <Image
+        src="/img/fotos/diagnostico.jpg"
+        alt="Dos consultores revisan los procesos de una pequeña empresa junto a su propietario"
+        fill
+        priority
+        sizes="100vw"
+        className="hero__photo"
+      />
       <div className="container hero__inner">
         <div className="hero__content">
-          <span className="eyebrow eyebrow--light">{hero.eyebrow}</span>
-          <h1 className="hero__title">
-            {hero.titleStart} <span className="gradient-text">{hero.titleHighlight}</span> {hero.titleEnd}
-          </h1>
-          <p className="hero__subtitle">{hero.subtitle}</p>
+          <h1>{hero.title}</h1>
+          <p>
+            {hero.lead} <strong>{hero.strong}</strong>
+          </p>
           <div className="hero__actions">
-            <Link href={hero.primaryCta.href} className="btn btn--primary btn--lg">
+            <Link href={hero.primaryCta.href} className="btn btn--primary">
               {hero.primaryCta.label}
               <Icon name="arrow" size={18} />
             </Link>
-            <Link href={hero.secondaryCta.href} className="btn btn--outline-light btn--lg">
+            <Link href={hero.secondaryCta.href} className="btn btn--outline">
               {hero.secondaryCta.label}
             </Link>
           </div>
         </div>
-        <NovaChat />
       </div>
-
-      <div className="container">
-        <ul className="hero__badges">
-          {hero.badges.map((b) => (
-            <li key={b}>
-              <Icon name="spark" size={14} />
-              {b}
+      <div className="hero__strip">
+        <ul className="container">
+          {hero.strip.map((s) => (
+            <li key={s}>
+              <Icon name="check" size={16} />
+              {s}
             </li>
           ))}
         </ul>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { packages } from '@/lib/content';
-import SectionTitle from './SectionTitle';
+import SectionHead from './SectionHead';
 import Reveal from './Reveal';
 import Icon from './Icon';
 
@@ -8,12 +8,10 @@ export default function Packages() {
   return (
     <section className="section" id="paquetes">
       <div className="container">
-        <SectionTitle
-          index="05"
-          eyebrow="Cómo empezar"
-          title="Elige cómo quieres"
-          accent="empezar"
-          subtitle="Cada servicio funciona de forma independiente: no hace falta contratarlo todo junto."
+        <SectionHead
+          label="Paquetes"
+          title="Elige cómo empezar"
+          text="Cada servicio funciona de forma independiente: no es necesario contratarlo todo a la vez."
         />
         <div className="packages">
           {packages.map((p, i) => (
@@ -30,7 +28,7 @@ export default function Packages() {
                   </li>
                 ))}
               </ul>
-              <Link href="/#contacto" className={`btn ${p.featured ? 'btn--primary' : 'btn--ghost'} package__cta`}>
+              <Link href="/#contacto" className={`btn ${p.featured ? 'btn--primary' : 'btn--outline'} package__cta`}>
                 Solicitar presupuesto
               </Link>
             </Reveal>

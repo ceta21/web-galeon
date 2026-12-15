@@ -1,23 +1,20 @@
 import type { Metadata } from 'next';
 import ContactSection from '@/components/ContactSection';
+import PageHeader from '@/components/PageHeader';
 
 export const metadata: Metadata = {
   title: 'Contacto',
-  description: 'Cuéntanos qué quieres automatizar o qué web necesitas. Te respondemos con una propuesta clara en menos de 24h.',
+  description: 'Cuéntanos qué quieres automatizar o qué web necesitas. Te respondemos con una propuesta concreta en menos de 24 horas.',
 };
 
 export default function ContactPage() {
   return (
     <>
-      <section className="page-header">
-        <div className="container">
-          <span className="eyebrow">Contacto</span>
-          <h1>
-            Hablemos de tu <span className="gradient-text">proyecto</span>
-          </h1>
-          <p>Cuéntanos qué te gustaría automatizar o qué web necesitas: te respondemos con una propuesta concreta.</p>
-        </div>
-      </section>
+      <PageHeader
+        label="Contacto"
+        title="Hablemos de tu proyecto"
+        text="Cuéntanos qué te gustaría automatizar o qué web necesitas y te responderemos con una propuesta concreta."
+      />
       <ContactSection standalone />
     </>
   );

@@ -1,59 +1,55 @@
-import { about, useCases, quote } from '@/lib/content';
+import Image from 'next/image';
+import { about, useCases } from '@/lib/content';
+import SectionHead from './SectionHead';
 import Reveal from './Reveal';
-import Card from './Card';
 import Icon from './Icon';
 
 export default function About() {
   return (
-    <section className="section" id="nosotros">
+    <section className="section section--gray" id="nosotros">
       <div className="container">
         <div className="about">
-          <Reveal className="about__text">
-            <span className="eyebrow">
-              <b>03</b>Quiénes somos
-            </span>
-            <h2>{about.title}</h2>
-            <p>{about.text}</p>
+          <Reveal className="about__photo">
+            <Image
+              src="/img/fotos/desarrollo.jpg"
+              alt="Desarrollador trabajando en una automatización"
+              width={1536}
+              height={864}
+              sizes="(max-width: 900px) 100vw, 560px"
+            />
           </Reveal>
-          <div className="about__points">
-            {about.points.map((p, i) => (
-              <Reveal key={p.title} delay={i * 100} className="point">
-                <span className="point__check">
-                  <Icon name="check" size={16} />
-                </span>
+          <div className="about__text">
+            <SectionHead align="left" label="Nosotros" title={about.title} text={about.text} />
+            <ul className="about__points">
+              {about.points.map((p, i) => (
+                <Reveal as="li" key={p.title} delay={i * 80}>
+                  <span className="about__check">
+                    <Icon name="check" size={16} />
+                  </span>
+                  <div>
+                    <h3>{p.title}</h3>
+                    <p>{p.description}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="usecases" id="casos-de-uso">
+          <h3 className="usecases__title">Qué puedes automatizar</h3>
+          <div className="usecases__grid">
+            {useCases.map((u, i) => (
+              <Reveal key={u.title} delay={i * 70} className="usecase">
+                <Icon name={u.icon} size={26} />
                 <div>
-                  <h3>{p.title}</h3>
-                  <p>{p.description}</p>
+                  <h4>{u.title}</h4>
+                  <p>{u.description}</p>
                 </div>
               </Reveal>
             ))}
           </div>
         </div>
-
-        <div className="usecases" id="casos-de-uso">
-          <Reveal className="usecases__head">
-            <span className="eyebrow">Casos de uso</span>
-            <h2>Qué puedes automatizar con GALEON</h2>
-          </Reveal>
-          <div className="usecases__grid">
-            {useCases.map((u, i) => (
-              <Reveal key={u.title} delay={i * 80}>
-                <Card className="usecase">
-                  <div className="icon-box icon-box--sm">
-                    <Icon name={u.icon} size={20} />
-                  </div>
-                  <h3>{u.title}</h3>
-                  <p>{u.description}</p>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        <Reveal as="blockquote" className="quote">
-          <p>“{quote}”</p>
-          <cite>Equipo GALEON</cite>
-        </Reveal>
       </div>
     </section>
   );

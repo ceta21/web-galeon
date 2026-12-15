@@ -11,9 +11,7 @@ export default function Navbar() {
   const [active, setActive] = useState('');
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -42,27 +40,22 @@ export default function Navbar() {
 
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <div className="navbar__inner">
-        <Link href="/" className="navbar__brand" onClick={() => setOpen(false)}>
-          <Image src={scrolled ? '/img/galeon-simbolo-color.svg' : '/img/galeon-simbolo-blanco.svg'} alt="" width={40} height={41} priority unoptimized />
+      <div className="container navbar__inner">
+        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+          <Image src="/img/galeon-simbolo-color.svg" alt="" width={34} height={35} priority unoptimized />
           <span>GALEON</span>
         </Link>
 
         <nav className="navbar__links" aria-label="Navegación principal">
           {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={active === item.href.split('#')[1] ? 'is-active' : ''}
-            >
+            <Link key={item.href} href={item.href} className={active === item.href.split('#')[1] ? 'is-active' : ''}>
               {item.label}
             </Link>
           ))}
+          <Link href="/#contacto" className="btn btn--primary btn--sm">
+            Contacto
+          </Link>
         </nav>
-
-        <Link href="/#contacto" className="btn btn--primary btn--sm navbar__cta">
-          Hablemos
-        </Link>
 
         <button
           className={`navbar__toggle ${open ? 'is-open' : ''}`}
@@ -76,7 +69,6 @@ export default function Navbar() {
         </button>
       </div>
 
-
       <nav id="mobile-menu" className={`navbar__mobile ${open ? 'is-open' : ''}`} aria-label="Navegación móvil" hidden={!open}>
         {nav.map((item) => (
           <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
@@ -84,7 +76,7 @@ export default function Navbar() {
           </Link>
         ))}
         <Link href="/#contacto" className="btn btn--primary" onClick={() => setOpen(false)}>
-          Hablemos
+          Contacto
         </Link>
       </nav>
     </header>
