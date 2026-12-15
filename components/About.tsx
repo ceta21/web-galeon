@@ -19,7 +19,7 @@ export default function About() {
             />
           </Reveal>
           <div className="about__text">
-            <SectionHead align="left" label="Nosotros" title={about.title} text={about.text} />
+            <SectionHead align="left" label="El equipo" title={about.title} text={about.text} />
             <ul className="about__points">
               {about.points.map((p, i) => (
                 <Reveal as="li" key={p.title} delay={i * 80}>

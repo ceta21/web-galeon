@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import Packages from '@/components/Packages';
+import PackageCompare from '@/components/PackageCompare';
 import PhotoBand from '@/components/PhotoBand';
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export default function Page() {
     <>
       <PageHeader label="Paquetes" title="Paquetes y precios" text="Elige el punto de partida que mejor encaja con tu empresa. Cada propuesta se ajusta tras el diagnóstico gratuito." />
       <Packages />
+      <PackageCompare />
       <PhotoBand />
     </>
   );

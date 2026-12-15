@@ -93,7 +93,8 @@ img {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 .container--narrow {
@@ -1669,7 +1670,8 @@ img {
   }
 
   .container {
-    padding: 0 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   .hero {
@@ -1790,4 +1792,281 @@ img {
    se oculta el titular repetido de la primera sección. */
 .page-header + .section > .container > .section-head {
   display: none;
+}
+
+/* Tras la cabecera gris de una página interior, la primera sección va en blanco
+   para que no se junten dos bloques del mismo color. */
+.page-header + .section--gray {
+  background: var(--white);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Detalle de servicios (/servicios)
+   -------------------------------------------------------------------------- */
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 4rem;
+  align-items: center;
+}
+
+.detail__intro h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  margin: 0.4rem 0 0;
+}
+
+.detail__intro .rule {
+  margin: 1rem 0 1.3rem;
+}
+
+.detail__for {
+  margin: 0 0 1.8rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--cyan);
+}
+
+.detail__for strong {
+  color: var(--text);
+}
+
+.detail__box {
+  padding: 2.2rem 2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.detail__box h3 {
+  font-size: 1.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.detail__list {
+  list-style: none;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.detail__list li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+}
+
+.detail__list svg {
+  margin-top: 0.3rem;
+  color: var(--blue);
+}
+
+.detail__example {
+  padding: 1.1rem 1.2rem;
+  background: var(--gray);
+  border-radius: var(--radius-sm);
+}
+
+.detail__example span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.35rem;
+}
+
+.detail__example p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   Método: duración y entregables de cada fase
+   -------------------------------------------------------------------------- */
+
+.step__time {
+  display: inline-block;
+  margin-top: 1rem !important;
+  padding: 0.3rem 0.7rem;
+  background: var(--gray);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem !important;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.step__list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.step__list li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.step__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+/* --------------------------------------------------------------------------
+   Comparativa de paquetes
+   -------------------------------------------------------------------------- */
+
+.compare {
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.compare table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.compare th,
+.compare td {
+  padding: 0.95rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.compare tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.compare thead th {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.compare tbody th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--body);
+}
+
+.compare .is-featured {
+  background: rgba(29, 63, 207, 0.05);
+}
+
+.compare thead .is-featured {
+  color: var(--blue);
+  box-shadow: inset 0 3px 0 var(--blue);
+}
+
+.compare__yes {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+}
+
+.compare__no {
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail__box {
+    padding: 1.6rem 1.3rem;
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0.8rem 0.7rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .compare table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .compare thead th:first-child {
+    width: 38%;
+  }
+
+  .compare th,
+  .compare td {
+    padding: 0.7rem 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .compare thead th {
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+
+  .compare tbody th {
+    padding-left: 0.8rem;
+  }
+
+  .compare__yes {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Icono encima de la etiqueta en el detalle de servicios; en fondo gris, círculo blanco. */
+.detail__intro .service__icon {
+  display: grid;
+}
+
+.detail__intro .label {
+  display: block;
+}
+
+.section--gray .detail__intro .service__icon {
+  background: var(--white);
+}
+
+@media (max-width: 640px) {
+  .compare thead th {
+    font-size: 0.78rem;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
 }

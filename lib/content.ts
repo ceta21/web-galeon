@@ -42,30 +42,53 @@ export const hero = {
 
 export type IconName = 'bot' | 'code' | 'plug' | 'compass' | 'chat' | 'funnel' | 'chart' | 'pen';
 
-export const services: { icon: IconName; area: string; title: string; description: string }[] = [
+export type Service = {
+  icon: IconName;
+  area: string;
+  title: string;
+  description: string;
+  // Detalle que se muestra en la página /servicios.
+  includes: string[];
+  forWho: string;
+  example: string;
+};
+
+export const services: Service[] = [
   {
     icon: 'compass',
     area: 'Consultoría',
     title: 'Estrategia de inteligencia artificial',
     description: 'Analizamos tu operativa y definimos qué automatizar primero para obtener resultados cuanto antes.',
+    includes: ['Análisis de procesos y de las herramientas que ya usas', 'Mapa de oportunidades ordenado por impacto y esfuerzo', 'Hoja de ruta con plazos y presupuesto', 'Recomendación de herramientas y proveedores'],
+    forWho: 'Empresas que saben que la IA puede ayudarles, pero no tienen claro por dónde empezar.',
+    example: 'Una gestoría identifica que el 40 % del tiempo de su equipo se va en clasificar correos y documentos, y empieza por ahí.',
   },
   {
     icon: 'bot',
     area: 'Automatización',
     title: 'Automatización de procesos con IA',
     description: 'Flujos que conectan tus herramientas, responden a tus clientes y eliminan el trabajo manual repetitivo.',
+    includes: ['Asistentes que responden consultas en la web, el correo o WhatsApp', 'Clasificación y registro automático de solicitudes', 'Generación de informes y documentos con IA', 'Revisión humana en los pasos que lo requieren'],
+    forWho: 'Equipos que repiten a diario las mismas tareas: responder, copiar datos, preparar informes.',
+    example: 'Una clínica recibe peticiones de cita por la web y el asistente propone hueco, registra al paciente y envía la confirmación.',
   },
   {
     icon: 'code',
     area: 'Desarrollo web',
     title: 'Webs corporativas a medida',
     description: 'Webs rápidas, accesibles y pensadas para convertir visitas en contactos de calidad.',
+    includes: ['Diseño a medida con tu identidad corporativa', 'Textos orientados a captar contactos', 'Optimización para buscadores y velocidad de carga', 'Formularios conectados a tu correo o CRM'],
+    forWho: 'Empresas cuya web está anticuada, no aparece en Google o no genera contactos.',
+    example: 'Una empresa de reformas sustituye su web antigua por una con formulario de presupuesto que llega clasificado a su CRM.',
   },
   {
     icon: 'plug',
     area: 'Integración',
     title: 'Integración de sistemas',
     description: 'Unimos web, CRM, formularios y canales de atención en un único flujo de trabajo ordenado.',
+    includes: ['Conexión entre web, CRM, correo, hojas de cálculo y ERP', 'Sincronización de datos sin duplicados', 'Avisos automáticos al equipo responsable', 'Documentación de cada integración'],
+    forWho: 'Empresas que trabajan con varias herramientas que no se comunican entre sí.',
+    example: 'Un comercio online sincroniza pedidos, stock y facturación sin volver a introducir los datos a mano.',
   },
 ];
 
@@ -96,11 +119,36 @@ export const demoFlow = [
   { title: 'Respuesta enviada', detail: 'Email personalizado con propuesta de reunión', time: '3 s' },
 ];
 
+// Las duraciones son orientativas: ajustadlas a vuestra forma real de trabajar.
 export const process = [
-  { number: '01', title: 'Diagnóstico', description: 'Analizamos tu empresa, tus procesos y dónde se pierde tiempo o clientes.' },
-  { number: '02', title: 'Diseño de la solución', description: 'Definimos qué automatizar y cómo debe verse y funcionar tu web.' },
-  { number: '03', title: 'Desarrollo', description: 'Construimos la automatización y la web, con IA donde aporta valor real.' },
-  { number: '04', title: 'Lanzamiento y seguimiento', description: 'Publicamos, medimos resultados y seguimos optimizando contigo.' },
+  {
+    number: '01',
+    title: 'Diagnóstico',
+    description: 'Analizamos tu empresa, tus procesos y dónde se pierde tiempo o clientes.',
+    duration: 'Primera reunión gratuita',
+    deliverables: ['Resumen de procesos analizados', 'Oportunidades detectadas por prioridad'],
+  },
+  {
+    number: '02',
+    title: 'Diseño de la solución',
+    description: 'Definimos qué automatizar y cómo debe verse y funcionar tu web.',
+    duration: 'Aprox. 1 semana',
+    deliverables: ['Propuesta técnica y económica cerrada', 'Diseño de pantallas y flujos'],
+  },
+  {
+    number: '03',
+    title: 'Desarrollo',
+    description: 'Construimos la automatización y la web, con IA donde aporta valor real.',
+    duration: 'Aprox. 2 a 6 semanas',
+    deliverables: ['Entorno de pruebas para revisar avances', 'Formación a tu equipo'],
+  },
+  {
+    number: '04',
+    title: 'Lanzamiento y seguimiento',
+    description: 'Publicamos, medimos resultados y seguimos optimizando contigo.',
+    duration: 'Continuo',
+    deliverables: ['Puesta en marcha y supervisión', 'Informe de resultados y mejoras'],
+  },
 ];
 
 export const packages = [
@@ -125,6 +173,18 @@ export const packages = [
     items: ['Diseño 100 % a medida', 'Optimizada para SEO y velocidad', 'Panel de gestión de contenidos'],
     featured: false,
   },
+];
+
+// Tabla comparativa de la página /paquetes (mismo orden que packages).
+export const packageComparison: { feature: string; values: [boolean, boolean, boolean] }[] = [
+  { feature: 'Diagnóstico inicial gratuito', values: [true, true, true] },
+  { feature: 'Automatización de la atención al cliente', values: [true, true, false] },
+  { feature: 'Integración con tus herramientas', values: [true, true, false] },
+  { feature: 'Diseño web a medida', values: [false, true, true] },
+  { feature: 'SEO y velocidad de carga', values: [false, true, true] },
+  { feature: 'Panel de gestión de contenidos', values: [false, true, true] },
+  { feature: 'Soporte tras el lanzamiento', values: [true, true, true] },
+  { feature: 'Soporte prioritario', values: [false, true, false] },
 ];
 
 export const faqs = [

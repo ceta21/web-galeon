@@ -18,6 +18,12 @@ export default function Process() {
               <span className="step__num">{p.number}</span>
               <h3>{p.title}</h3>
               <p>{p.description}</p>
+              <p className="step__time">{p.duration}</p>
+              <ul className="step__list">
+                {p.deliverables.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
             </Reveal>
           ))}
         </ol>

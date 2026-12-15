@@ -1,3 +1,4 @@
+import { siteUrl } from '@/lib/site-url';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Barlow_Semi_Condensed } from 'next/font/google';
 import Navbar from '@/components/Navbar';
@@ -16,6 +17,7 @@ const heading = Barlow_Semi_Condensed({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'GALEON | Consultora de inteligencia artificial',
     template: '%s | GALEON',
