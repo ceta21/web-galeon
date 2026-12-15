@@ -50,8 +50,8 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
             <h2>¿Hablamos de tu proyecto?</h2>
             <span className="rule" aria-hidden="true" />
             <p>
-              Cuéntanos qué proceso te ocupa más tiempo o qué web necesitas y te enviaremos una propuesta concreta en
-              menos de 24 horas.
+              Cuéntanos qué proceso te ocupa más tiempo o qué web necesitas. Te contestamos en un plazo de 24 a 48 horas
+              laborables para concertar el diagnóstico gratuito.
             </p>
             <ul className="contact__perks">
               <li>
@@ -61,7 +61,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
                 <Icon name="check" size={16} /> Sin compromiso
               </li>
               <li>
-                <Icon name="check" size={16} /> Respuesta en menos de 24 horas
+                <Icon name="check" size={16} /> {site.location}
               </li>
             </ul>
             <a className="contact__box" href={`mailto:${site.email}`}>
@@ -73,6 +73,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
                 <strong>{site.email}</strong>
               </div>
             </a>
+            <p className="contact__hours">{site.hours}</p>
           </div>
 
           <form className="form" onSubmit={onSubmit} noValidate>

@@ -17,13 +17,16 @@ export default function Footer() {
             <Image src="/img/galeon-simbolo-color.svg" alt="" width={34} height={35} unoptimized />
             <span>GALEON</span>
           </Link>
-          <p>{site.tagline}. Automatización con IA y desarrollo web para empresas.</p>
+          <p>{site.slogan}</p>
+          <p className="footer__meta">{site.location}</p>
         </div>
         <div className="footer__col">
           <strong>Contacto</strong>
           <a href={`mailto:${site.email}`}>
             <Icon name="mail" size={16} /> {site.email}
           </a>
+          {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+          <span className="footer__meta">{site.hours}</span>
           {socials.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
               {s.label}

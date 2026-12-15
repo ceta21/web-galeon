@@ -6,9 +6,9 @@ import type { IconName } from '@/lib/content';
 
 const pages: { href: string; icon: IconName; title: string; text: string }[] = [
   { href: '/metodo', icon: 'compass', title: 'Método', text: 'Las cuatro fases con las que llevamos cada proyecto, del diagnóstico al seguimiento.' },
-  { href: '/nosotros', icon: 'chat', title: 'Nosotros', text: 'Quiénes somos y por qué trabajar con un único equipo para IA, automatización y web.' },
-  { href: '/paquetes', icon: 'chart', title: 'Paquetes', text: 'Puntos de partida para empresas con y sin web, ajustados tras el diagnóstico.' },
-  { href: '/preguntas', icon: 'pen', title: 'Preguntas frecuentes', text: 'Plazos, soporte, qué hace la IA y qué no: las dudas más habituales.' },
+  { href: '/nosotros', icon: 'chat', title: 'Nosotros', text: 'Quiénes somos, desde dónde trabajamos y cómo entendemos cada proyecto.' },
+  { href: '/paquetes', icon: 'chart', title: 'Precios', text: 'Tarifas orientativas de cada servicio, condiciones de pago y garantía.' },
+  { href: '/preguntas', icon: 'pen', title: 'Preguntas frecuentes', text: 'Precios, forma de pago, garantía y protección de datos: las dudas más habituales.' },
 ];
 
 // Accesos a las páginas interiores desde la portada.

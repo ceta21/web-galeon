@@ -18,6 +18,7 @@ export default function ServiceDetails() {
               <h2>{s.title}</h2>
               <span className="rule" aria-hidden="true" />
               <p>{s.description}</p>
+              <p className="service__price">{s.price} <small>(sin IVA)</small></p>
               <p className="detail__for">
                 <strong>Para quién es:</strong> {s.forWho}
               </p>

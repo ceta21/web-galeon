@@ -4,7 +4,7 @@ import PageHeader from '@/components/PageHeader';
 
 export const metadata: Metadata = {
   title: 'Contacto',
-  description: 'Cuéntanos qué quieres automatizar o qué web necesitas. Te respondemos con una propuesta concreta en menos de 24 horas.',
+  description: 'Cuéntanos qué quieres automatizar o qué web necesitas. Te contestamos en 24 a 48 horas laborables para concertar un diagnóstico gratuito.',
 };
 
 export default function ContactPage() {
@@ -13,7 +13,7 @@ export default function ContactPage() {
       <PageHeader image={{ src: '/img/fotos/oficina.jpg', alt: 'Oficina de GALEON' }}
         label="Contacto"
         title="Hablemos de tu proyecto"
-        text="Cuéntanos qué te gustaría automatizar o qué web necesitas y te responderemos con una propuesta concreta."
+        text="Cuéntanos qué te gustaría automatizar o qué web necesitas. La primera conversación es gratuita y sin compromiso."
       />
       <ContactSection standalone />
     </>

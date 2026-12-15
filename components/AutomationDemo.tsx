@@ -44,12 +44,12 @@ export default function AutomationDemo() {
           />
           <Reveal className="demo__stats">
             <div>
-              <strong>24/7</strong>
-              <span>Disponibilidad</span>
+              <strong>Desde 449 €</strong>
+              <span>Automatización sencilla, sin IVA</span>
             </div>
             <div>
-              <strong>Segundos</strong>
-              <span>Tiempo de respuesta</span>
+              <strong>Tú decides</strong>
+              <span>Qué pasos revisa una persona</span>
             </div>
           </Reveal>
         </div>

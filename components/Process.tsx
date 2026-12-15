@@ -10,7 +10,7 @@ export default function Process() {
         <SectionHead
           label="Método"
           title="Cómo trabajamos"
-          text="Un proceso claro y sin sorpresas, con un plazo concreto desde el primer día."
+          text="Sin sorpresas: antes de empezar sabes qué vas a recibir y cuánto cuesta."
         />
         <ol className="steps">
           {process.map((p, i) => (

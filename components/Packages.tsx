@@ -6,19 +6,19 @@ import Icon from './Icon';
 
 export default function Packages() {
   return (
-    <section className="section" id="paquetes">
+    <section className="section section--gray" id="paquetes">
       <div className="container">
         <SectionHead
-          label="Paquetes"
-          title="Elige cómo empezar"
-          text="Cada servicio funciona de forma independiente: no es necesario contratarlo todo a la vez."
+          label="Combinaciones"
+          title="Servicios que suelen ir juntos"
+          text="Cada servicio se puede contratar por separado. Si combinas varios, te aplicamos un descuento."
         />
         <div className="packages">
           {packages.map((p, i) => (
             <Reveal key={p.name} delay={i * 100} className={`package ${p.featured ? 'package--featured' : ''}`}>
               {p.featured && <span className="package__badge">Recomendado</span>}
               <h3>{p.name}</h3>
-              <p className="package__price">{p.price}</p>
+              {p.price && <p className="package__price">{p.price}</p>}
               <p className="package__desc">{p.description}</p>
               <ul>
                 {p.items.map((it) => (

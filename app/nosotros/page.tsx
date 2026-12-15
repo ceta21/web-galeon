@@ -5,13 +5,13 @@ import PhotoBand from '@/components/PhotoBand';
 
 export const metadata: Metadata = {
   title: 'Nosotros',
-  description: 'Un equipo joven que une consultoría de inteligencia artificial, automatización y desarrollo web.',
+  description: 'GALEON es una consultora de inteligencia artificial de Sevilla fundada por Alejandro Gómez y Gabriel Vigo.',
 };
 
 export default function Page() {
   return (
     <>
-      <PageHeader image={{ src: '/img/fotos/oficina.jpg', alt: 'Oficina de GALEON' }} label="Nosotros" title="Quiénes somos" text="Un equipo joven que une consultoría de inteligencia artificial, automatización y desarrollo web." />
+      <PageHeader image={{ src: '/img/fotos/oficina.jpg', alt: 'Oficina de GALEON' }} label="Nosotros" title="Quiénes somos" text="Una consultora de Sevilla que acerca la inteligencia artificial a pymes, autónomos y negocios locales." />
       <About />
       <PhotoBand />
     </>
