@@ -23,7 +23,7 @@ export default function Services() {
               <span className="service__area">{s.area}</span>
               <h3>{s.title}</h3>
               <p>{s.description}</p>
-              <Link href="/#contacto" className="service__link">
+              <Link href="/contacto" className="service__link">
                 Solicitar información <Icon name="arrow" size={15} />
               </Link>
             </Reveal>

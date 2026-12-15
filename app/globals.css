@@ -1785,3 +1785,9 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+/* En las páginas interiores la cabecera de página ya hace de título:
+   se oculta el titular repetido de la primera sección. */
+.page-header + .section > .container > .section-head {
+  display: none;
+}

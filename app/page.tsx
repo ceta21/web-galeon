@@ -2,10 +2,7 @@ import Hero from '@/components/Hero';
 import Services from '@/components/Services';
 import AutomationDemo from '@/components/AutomationDemo';
 import PhotoBand from '@/components/PhotoBand';
-import Process from '@/components/Process';
-import About from '@/components/About';
-import Packages from '@/components/Packages';
-import Faq from '@/components/Faq';
+import Explore from '@/components/Explore';
 import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
@@ -14,11 +11,8 @@ export default function Home() {
       <Hero />
       <Services />
       <AutomationDemo />
+      <Explore />
       <PhotoBand />
-      <Process />
-      <About />
-      <Packages />
-      <Faq />
       <ContactSection />
     </>
   );

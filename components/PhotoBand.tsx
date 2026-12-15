@@ -15,7 +15,7 @@ export default function PhotoBand() {
         </Reveal>
         <Reveal className="band__cta" delay={120}>
           <p>Te ayudamos a identificar qué procesos de tu empresa merece la pena automatizar.</p>
-          <Link href="/#contacto" className="btn btn--primary">
+          <Link href="/contacto" className="btn btn--primary">
             Solicitar diagnóstico <Icon name="arrow" size={18} />
           </Link>
         </Reveal>

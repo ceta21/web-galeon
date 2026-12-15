@@ -23,11 +23,11 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/#servicios', label: 'Servicios' },
-  { href: '/#metodo', label: 'Método' },
-  { href: '/#nosotros', label: 'Nosotros' },
-  { href: '/#paquetes', label: 'Paquetes' },
-  { href: '/#faqs', label: 'Preguntas' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/metodo', label: 'Método' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/paquetes', label: 'Paquetes' },
+  { href: '/preguntas', label: 'Preguntas' },
 ];
 
 export const hero = {
@@ -35,8 +35,8 @@ export const hero = {
   // El texto en negrita (strong) se muestra resaltado al final del párrafo.
   lead: 'Si quieres reducir tareas repetitivas, atender mejor a tus clientes o renovar la web de tu empresa:',
   strong: 'te acompañamos de principio a fin.',
-  primaryCta: { label: 'Solicitar diagnóstico gratuito', href: '/#contacto' },
-  secondaryCta: { label: 'Ver servicios', href: '/#servicios' },
+  primaryCta: { label: 'Solicitar diagnóstico gratuito', href: '/contacto' },
+  secondaryCta: { label: 'Ver servicios', href: '/servicios' },
   strip: ['Diagnóstico inicial gratuito', 'Propuesta en menos de 24 horas', 'Soporte después del lanzamiento'],
 };
 

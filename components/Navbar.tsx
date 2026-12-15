@@ -2,35 +2,22 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { nav } from '@/lib/content';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('');
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    const sections = nav
-      .map((n) => document.getElementById(n.href.split('#')[1]))
-      .filter((el): el is HTMLElement => !!el);
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    sections.forEach((s) => io.observe(s));
-
     return () => {
       window.removeEventListener('scroll', onScroll);
-      io.disconnect();
     };
   }, []);
 
@@ -48,11 +35,12 @@ export default function Navbar() {
 
         <nav className="navbar__links" aria-label="Navegación principal">
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={active === item.href.split('#')[1] ? 'is-active' : ''}>
+            <Link key={item.href} href={item.href} className={pathname === item.href ? 'is-active' : ''}
+              aria-current={pathname === item.href ? 'page' : undefined}>
               {item.label}
             </Link>
           ))}
-          <Link href="/#contacto" className="btn btn--primary btn--sm">
+          <Link href="/contacto" className="btn btn--primary btn--sm">
             Contacto
           </Link>
         </nav>
@@ -71,11 +59,11 @@ export default function Navbar() {
 
       <nav id="mobile-menu" className={`navbar__mobile ${open ? 'is-open' : ''}`} aria-label="Navegación móvil" hidden={!open}>
         {nav.map((item) => (
-          <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+          <Link key={item.href} href={item.href} className={pathname === item.href ? 'is-active' : ''} onClick={() => setOpen(false)}>
             {item.label}
           </Link>
         ))}
-        <Link href="/#contacto" className="btn btn--primary" onClick={() => setOpen(false)}>
+        <Link href="/contacto" className="btn btn--primary" onClick={() => setOpen(false)}>
           Contacto
         </Link>
       </nav>

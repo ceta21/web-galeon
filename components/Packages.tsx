@@ -28,7 +28,7 @@ export default function Packages() {
                   </li>
                 ))}
               </ul>
-              <Link href="/#contacto" className={`btn ${p.featured ? 'btn--primary' : 'btn--outline'} package__cta`}>
+              <Link href="/contacto" className={`btn ${p.featured ? 'btn--primary' : 'btn--outline'} package__cta`}>
                 Solicitar presupuesto
               </Link>
             </Reveal>
