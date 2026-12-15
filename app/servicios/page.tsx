@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHeader label="Servicios" title="Qué hacemos por tu empresa" text="Consultoría, automatización con IA, asistentes virtuales y desarrollo web: todo lo que tu empresa necesita, con un único equipo." />
+      <PageHeader image={{ src: '/img/fotos/desarrollo.jpg', alt: 'Desarrollador programando una automatización' }} label="Servicios" title="Qué hacemos por tu empresa" text="Consultoría, automatización con IA, asistentes virtuales y desarrollo web: todo lo que tu empresa necesita, con un único equipo." />
       <ServiceDetails />
       <AutomationDemo />
       <PhotoBand />

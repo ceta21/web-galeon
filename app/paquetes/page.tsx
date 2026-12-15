@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHeader label="Paquetes" title="Paquetes y precios" text="Elige el punto de partida que mejor encaja con tu empresa. Cada propuesta se ajusta tras el diagnóstico gratuito." />
+      <PageHeader image={{ src: '/img/fotos/clinica.jpg', alt: 'Recepcionista de una clínica atendiendo a un cliente desde el móvil' }} label="Paquetes" title="Paquetes y precios" text="Elige el punto de partida que mejor encaja con tu empresa. Cada propuesta se ajusta tras el diagnóstico gratuito." />
       <Packages />
       <PackageCompare />
       <PhotoBand />

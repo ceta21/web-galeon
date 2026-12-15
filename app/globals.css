@@ -1145,6 +1145,30 @@ img {
   margin-top: 0.8rem;
 }
 
+/* Variante con foto: texto a la izquierda y fotografía a la derecha. */
+.page-header--photo {
+  padding: 64px 0;
+}
+
+.page-header--photo .page-header__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.page-header__photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.page-header__photo img {
+  object-fit: cover;
+}
+
 .legal {
   padding-top: 64px;
 }
@@ -1750,6 +1774,15 @@ img {
 
   .page-header {
     padding: 56px 0 40px;
+  }
+
+  .page-header--photo .page-header__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .page-header__photo {
+    aspect-ratio: 16 / 9;
   }
 
   .footer__main {

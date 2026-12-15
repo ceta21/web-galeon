@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
+      <PageHeader image={{ src: '/img/fotos/oficina.jpg', alt: 'Oficina de GALEON' }}
         label="Contacto"
         title="Hablemos de tu proyecto"
         text="Cuéntanos qué te gustaría automatizar o qué web necesitas y te responderemos con una propuesta concreta."
