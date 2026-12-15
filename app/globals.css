@@ -1145,28 +1145,31 @@ img {
   margin-top: 0.8rem;
 }
 
-/* Variante con foto: texto a la izquierda y fotografía a la derecha. */
+/* Variante con foto: la fotografía ocupa todo el fondo y un velo claro
+   desde la izquierda mantiene el texto legible, como en la portada. */
 .page-header--photo {
-  padding: 64px 0;
-}
-
-.page-header--photo .page-header__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 112px 0 96px;
 }
 
 .page-header__photo {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
+  object-fit: cover;
+  object-position: 70% 40%;
+  z-index: -2;
 }
 
-.page-header__photo img {
-  object-fit: cover;
+.page-header--photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(242, 244, 248, 0.97) 0%, rgba(242, 244, 248, 0.92) 38%, rgba(242, 244, 248, 0.45) 66%, rgba(242, 244, 248, 0.1) 85%);
+}
+
+.page-header--photo .page-header__text {
+  max-width: 640px;
 }
 
 .legal {
@@ -1776,13 +1779,12 @@ img {
     padding: 56px 0 40px;
   }
 
-  .page-header--photo .page-header__inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+  .page-header--photo {
+    padding: 64px 0 56px;
   }
 
-  .page-header__photo {
-    aspect-ratio: 16 / 9;
+  .page-header--photo::before {
+    background: linear-gradient(180deg, rgba(242, 244, 248, 0.94) 0%, rgba(242, 244, 248, 0.88) 60%, rgba(242, 244, 248, 0.7) 100%);
   }
 
   .footer__main {

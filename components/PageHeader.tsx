@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 
-// Cabecera de las páginas interiores. Con `image`, el texto va a la izquierda y la foto a la derecha.
+// Cabecera de las páginas interiores. Con `image`, la foto ocupa todo el fondo y el texto va sobre un velo claro.
 export default function PageHeader({
   label,
   title,
@@ -17,6 +17,7 @@ export default function PageHeader({
 }) {
   return (
     <section className={`page-header${image ? ' page-header--photo' : ''}`}>
+      {image && <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="page-header__photo" />}
       <div className="container page-header__inner">
         <div className="page-header__text">
           <span className="label">{label}</span>
@@ -25,11 +26,6 @@ export default function PageHeader({
           {text && <p>{text}</p>}
           {children}
         </div>
-        {image && (
-          <div className="page-header__photo">
-            <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 900px) 100vw, 520px" />
-          </div>
-        )}
       </div>
     </section>
   );
